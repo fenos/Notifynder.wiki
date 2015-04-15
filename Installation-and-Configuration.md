@@ -41,11 +41,11 @@ Don't forget to migrate.
 
 ## Configuration ##
 
-Let's see which configuration we have available. Opening the file `config/notifynder.php`
+Let's see which configuration we have available. Opening the file `config/notifynder.php` file
 We can start from the first configuration:
 
 #####- model#####
-**Note: if you are going to use Notifynder as polymoprhic you can jump this option**. This option allow you to use a different model from the default `User` model. If your has a different
+**Note: if you are going to use Notifynder as polymoprhic you can jump this option**. This option allow you to use a different model from the default `User` model. If your model has a different
 name or is in a different namespace reference it here.
 
 #####- polymorphic#####
