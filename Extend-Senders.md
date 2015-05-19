@@ -36,7 +36,7 @@ Notifyder::extend('sendCustom', function($notifications,$app) {
 });
 ~~~
 
-####Use custom method####
+####Use custom sender####
 
 Now you are ready to send with your custom method created:
 
