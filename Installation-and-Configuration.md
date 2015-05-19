@@ -69,4 +69,4 @@ This option is the container of your notifications translations. If you wish to 
 ]
 ~~~ 
 
-**Tip:** if you want to keep your translations in an different file then just create a new file returning an array of translations and use the `require('filename.php')` as value of this option
+> **Tip:** if you want to keep your translations in an different file then just create a new file returning an array of translations and use the `require('filename.php')` as value of this option
