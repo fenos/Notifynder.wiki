@@ -29,3 +29,48 @@ $notifynder->category('sayhello')
 
 > **Tip:** You can have multiple {extra.*} values to replace them dynamically.
 
+####Building Advanced Notifications####
+
+Notifynder has multiple way to help you to build your notification, for example:
+
+Let's say that you are building an algorithm that you think will help to manage a section of notifications and you'll be more happy to work with an array or other ways for build the notification for example you can do:
+
+**Method 1 (Builder)**
+
+~~~
+$this->notifynder->category('sayhello')
+           ->from(1)
+           ->to(2)
+           ->url('http://localhost')
+           ->extra(compact('period_day'));
+~~~
+
+**Method 2 (Array)**
+
+~~~
+$notifynder = $this->notifynder;
+
+$notifynder['category'] = 'sayhello';
+$notifynder['to'] = 20;
+$notifynder['from'] = 23;
+$notifynder['extra'] = compact('period_day');
+
+$notifynder->send();
+~~~
+
+**Method 3 (Properties)**
+
+~~~
+$notifynder = $this->notifynder;
+
+$notifynder->category = 'sayhello';
+$notifynder->to = 20;
+$notifynder->from = 23;
+$notifynder->extra = compact('period_day');
+
+$notifynder->send()
+~~~
+
+The preference might be the builder, but feel free to use the other as you wish.
+
+##### Building Multiple Notifications#####
