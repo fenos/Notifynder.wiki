@@ -89,3 +89,5 @@ $this->notifynder->loop($users, function(NotifynderBuilder $builder, $user) {
 
 })->send();
 ~~~
+
+**[Next: Extend Senders](https://github.com/fenos/Notifynder/wiki/Extend-Senders)**
