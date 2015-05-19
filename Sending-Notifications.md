@@ -8,7 +8,7 @@ Sending notifications with Notifynder is very straightforward, let's review the 
 - `from($notifable_type,$notifable_id)`: It same as the to() method
 - `url('http://yoururl.com)`: The url parameter is the actual url that you want redirect the user in the UI.
 
-###Extra###
+###Extra Replacement Paramaters###
 On top, there is another optional method that will 
 help you to construct a readable and dynamic sentence to your notification, is the case of **extra**:
 
@@ -74,3 +74,18 @@ $notifynder->send()
 The preference might be the builder, but feel free to use the other as you wish.
 
 #### Building Multiple Notifications####
+
+Because notifynder offer the availability to send multiple notifications at once, running 1 query, it make easy to build it as the following:
+
+~~~
+// It send a notification to all the users 
+$this->notifynder->loop($users, function(NotifynderBuilder $builder, $user) {
+
+       $builder->category('sayhello')
+           ->from(1)
+           ->to($user->id)
+           ->url('http://localhost')
+           ->extra(compact('period_day')); 
+
+})->send();
+~~~
