@@ -19,9 +19,31 @@ Now your database is populated with a new category!
 > That's because it will just help you to keep clean and organised your intention. Quick example: If i have
 > X number of notifications that are targeting the user, then namespace it `user.follow` or `user.alert` etc...
 
-##### Builder #####
-The builder compose the array that Notifynder has to store in the database in a elegant and simple way.
-It has a lots others beneficial such as it checks that the data passed to NotifynderSenders is appropriated or it decorate the data/array letting you avoid repeating values.
-The builder methods can be accessible from the main Notifynder class.
+------------------
 
-> **Tip:** use always (except exceptional cases) the builder to store the notifications.
+### Implementation ###
+
+First step is to append the relations to our **Model/s** that you want it to be notified. For do that implement the following trait: `Fenos\Notifynder\Notifable`.
+
+~~~
+use Fenos\Notifynder\Notifable;
+class User {
+
+   use Notifable;
+
+}
+~~~
+
+Now your Model entity is able to work with notifications as the following (more methods available on the trait take at look at it: [https://github.com/fenos/Notifynder/blob/master/src/Notifynder/Notifable.php](Notifable)
+
+~~~
+$user = User::find(1);
+
+$user->getNotifications($limit = null, $paginate = false, $order = 'desc');
+$user->getNotificationsNotRead($limit = null, $paginate = false, $order = 'desc');
+$user->getLastNotification();
+$user->countNotificationsNotRead($category = null);
+$user->readAllNotifications();
+~~~
+
+**Tip:** You can implement the `Notifable` trait in multiple models, They can notify between each other, if you do that use **Notifynder** as polymorphic `(config/notifynder.php)`, use also `entity('ModelNamespace')` method to define the entity when **sending** the notification.
