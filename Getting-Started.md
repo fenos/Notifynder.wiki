@@ -49,3 +49,5 @@ $user->readAllNotifications();
 > **Note:** If you don't want to use the **Trait** methods to manage your notifications, you can use **Notifynder** it self to handle manually the process. Both the way are acceptable depending your app design.
 
 > **Tip:** You can implement the `Notifable` trait in multiple models, They can notify between each other, if you do that use **Notifynder** as polymorphic `(config/notifynder.php)`, use also `entity('ModelNamespace')` method to define the entity when **sending** the notification.
+
+**[Next: Sending Notifications](https://github.com/fenos/Notifynder/wiki/Sending-Notifications)**
