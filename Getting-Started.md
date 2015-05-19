@@ -46,4 +46,4 @@ $user->countNotificationsNotRead($category = null);
 $user->readAllNotifications();
 ~~~
 
-**Tip:** You can implement the `Notifable` trait in multiple models, They can notify between each other, if you do that use **Notifynder** as polymorphic `(config/notifynder.php)`, use also `entity('ModelNamespace')` method to define the entity when **sending** the notification.
+> **Tip:** You can implement the `Notifable` trait in multiple models, They can notify between each other, if you do that use **Notifynder** as polymorphic `(config/notifynder.php)`, use also `entity('ModelNamespace')` method to define the entity when **sending** the notification.
