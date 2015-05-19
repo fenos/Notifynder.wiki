@@ -34,7 +34,7 @@ class User {
 }
 ~~~
 
-Now your Model entity is able to work with notifications as the following (more methods available on the trait take at look at it: [https://github.com/fenos/Notifynder/blob/master/src/Notifynder/Notifable.php](Notifable)
+Now your Model entity is able to work with notifications as the following (more methods available on the trait take at look at it: **[Notifable](https://github.com/fenos/Notifynder/blob/master/src/Notifynder/Notifable.php)**
 
 ~~~
 $user = User::find(1);
@@ -49,4 +49,3 @@ $user->readAllNotifications();
 > **Note:** If you don't want to use the **Trait** methods to manage your notifications, you can use **Notifynder** it self to handle manually the process. Both the way are acceptable depending your app design.
 
 > **Tip:** You can implement the `Notifable` trait in multiple models, They can notify between each other, if you do that use **Notifynder** as polymorphic `(config/notifynder.php)`, use also `entity('ModelNamespace')` method to define the entity when **sending** the notification.
-
