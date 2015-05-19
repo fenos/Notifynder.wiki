@@ -1,0 +1,31 @@
+##Sending Notifications##
+
+Sending notifications with Notifynder is very straightforward, let's review the required information needed to send a successful notification.
+
+####Required information####
+- `category('namecategory')`: is the category name of wished context to send.
+- `to($notifable_type,$notifable_id)`: This method determine who will send the notification, the first parameter can be only the **ID** of the notifable entity or the entity classname first then id to specify the model.
+- `from($notifable_type,$notifable_id)`: It same as the to() method
+- `url('http://yoururl.com)`: The url parameter is the actual url that you want redirect the user in the UI.
+
+####Extra####
+On top, there is another optional method that will 
+help you to construct a readable and dynamic sentence to your notification, is the case of **extra**:
+
+~~~
+php artisan notifynder::create:category "sayhello" "hello good {extra.periord_day}"
+
+$period_day = (is_morning()) ? 'morning' : 'evening';
+
+$notifynder->category('sayhello')
+           ->from(1)
+           ->to(2)
+           ->url('http://localhost')
+           ->extra(compact('period_day'))
+           ->send();
+~~~
+
+**Response:** 'hello good morning/evening' (one of them dynamically depending from the value passed in the extra method).
+
+> **Tip:** You can have multiple {extra.*} values to replace them dynamically.
+
