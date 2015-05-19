@@ -21,3 +21,8 @@ Below the links of the documentation in step:
     - [Extra Replacement Values](https://github.com/fenos/Notifynder/wiki/Sending-Notifications#extra-replacement-paramaters)
     - [Building Advanced Notifications](https://github.com/fenos/Notifynder/wiki/Sending-Notifications#building-advanced-notifications)
        - [Building Multiple Notifications](https://github.com/fenos/Notifynder/wiki/Sending-Notifications#building-multiple-notifications)
+
+- **[Extend Senders](https://github.com/fenos/Notifynder/wiki/Extend-Senders#extend-senders)**
+    - [Create custom sender](https://github.com/fenos/Notifynder/wiki/Extend-Senders#create-custom-sender)
+    - [Register Sender](https://github.com/fenos/Notifynder/wiki/Extend-Senders#register-sender)
+    - [Use custom sender](https://github.com/fenos/Notifynder/wiki/Extend-Senders#use-custom-sender)
