@@ -5,4 +5,19 @@ Notifynder is designed to manage notifications in a powerfull and easy way. With
 ---
 
 
+##Documentantion:##
 
+Below the links of the documentation in step:
+
+- **[Installation & Configuration](https://github.com/fenos/Notifynder/wiki/Installation-and-Configuration)**
+    - [Installation](https://github.com/fenos/Notifynder/wiki/Installation-and-Configuration#installation)
+    - [Configuration](https://github.com/fenos/Notifynder/wiki/Installation-and-Configuration#configuration)
+- **[Getting Started](https://github.com/fenos/Notifynder/wiki/Getting-Started)**
+    - [Quick Overview](https://github.com/fenos/Notifynder/wiki/Getting-Started#quick-overview)
+    - [Implmentation](https://github.com/fenos/Notifynder/wiki/Getting-Started#implementation)
+
+- **[Sending Notifications](https://github.com/fenos/Notifynder/wiki/Sending-Notifications)**
+    - [Required Information](https://github.com/fenos/Notifynder/wiki/Sending-Notifications#required-information)
+    - [Extra Replacement Values](https://github.com/fenos/Notifynder/wiki/Sending-Notifications#extra-replacement-paramaters)
+    - [Building Advanced Notifications](https://github.com/fenos/Notifynder/wiki/Sending-Notifications#building-advanced-notifications)
+       - [Building Multiple Notifications](https://github.com/fenos/Notifynder/wiki/Sending-Notifications#building-multiple-notifications)
