@@ -1,6 +1,29 @@
 ##Sending Notifications##
 
-Sending notifications with Notifynder is very straightforward, let's review the required information needed to send a successful notification.
+Sending notifications with Notifynder is very straightforward.
+
+~~~
+php artisan notifynder::create:category "hello" "world"
+
+$user_sender_id   = 1; // User sender
+$user_receiver_id = 2; // User that receive the notification
+
+Notifynder::category('hello')
+           ->from($user_sender_id)
+           ->to($user_receiver_id)
+           ->url('http://localhost')
+           ->send();
+
+// we sent the notification!
+// now let's check it
+
+$userNotified = User::find($user_receiver_id);
+
+// Return Illuminate\Database\Eloquent\Collection with the notifications in it
+dd($userNotified->getNotificationsNotRead());
+~~~ 
+
+Now let's review the required information needed to send a successful notification.
 
 ###Required information###
 - `category('namecategory')`: is the category name of wished context to send.
