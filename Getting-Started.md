@@ -27,7 +27,7 @@ First step is to append the relations to our **Model/s** that you want it to be 
 
 ~~~
 use Fenos\Notifynder\Notifable;
-class User {
+class User extends Model {
 
    use Notifable;
 
