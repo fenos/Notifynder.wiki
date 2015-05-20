@@ -1,6 +1,6 @@
 ##Extend Senders##
 
-Notifynder allow to extend it's way to deliver the notifications, for example will be the case when you are repeating your self composing a simple notification or if you want automate an action before sending as following i'll illustrate how to extend notifynder sender:
+Notifynder allow to extend it's way to deliver the notifications, for example will be the case when you are repeating your self composing a simple notification or if you want automate an action before sending. Following i'll illustrate how to extend notifynder sender:
 
 ####Create Custom Sender####
 
