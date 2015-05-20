@@ -19,8 +19,11 @@ Notifynder::category('hello')
 
 $userNotified = User::find($user_receiver_id);
 
-// Return Illuminate\Database\Eloquent\Collection with the notifications in it
+// Return Illuminate\Database\Eloquent\Collection 
+// with the notifications in it
+
 dd($userNotified->getNotificationsNotRead());
+
 ~~~ 
 
 Now let's review the required information needed to send a successful notification.
