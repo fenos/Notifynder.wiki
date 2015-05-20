@@ -14,7 +14,7 @@ Below the links of the documentation in step:
     - [Configuration](https://github.com/fenos/Notifynder/wiki/Installation-and-Configuration#configuration)
 - **[Getting Started](https://github.com/fenos/Notifynder/wiki/Getting-Started)**
     - [Quick Overview](https://github.com/fenos/Notifynder/wiki/Getting-Started#quick-overview)
-    - [Implmentation](https://github.com/fenos/Notifynder/wiki/Getting-Started#implementation)
+    - [Implementation](https://github.com/fenos/Notifynder/wiki/Getting-Started#implementation)
 
 - **[Sending Notifications](https://github.com/fenos/Notifynder/wiki/Sending-Notifications)**
     - [Required Information](https://github.com/fenos/Notifynder/wiki/Sending-Notifications#required-information)
