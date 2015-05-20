@@ -30,8 +30,8 @@ Now let's review the required information needed to send a successful notificati
 
 ###Required information###
 - `category('namecategory')`: is the category name of wished context to send.
-- `to($notifable_type,$notifable_id)`: This method determine who will send the notification, the first parameter can be only the **ID** of the notifable entity or the entity classname first then id to specify the model.
-- `from($notifable_type,$notifable_id)`: It same as the to() method but it will be the user that will be notified
+- `to($notifable_type,$notifable_id)`: It determine who will receive the notification, the first parameter can be only the **ID** of the notifable entity or the entity classname first, then the id for specify the model (to use when notify to multiple models).
+- `from($notifable_type,$notifable_id)`: It same as the to() method but it determinate the entity who send the notification
 - `url('http://yoururl.com)`: The url parameter is the actual url that you want redirect the user in the UI.
 
 ###Extra Replacement Paramaters###
