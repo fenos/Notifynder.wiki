@@ -4,7 +4,8 @@ Sending notifications with Notifynder is very straightforward.
 
 ~~~
 php artisan notifynder::create:category "hello" "world"
-
+~~~
+~~~php
 $user_sender_id   = 1; // User sender
 $user_receiver_id = 2; // User that receive the notification
 
@@ -40,7 +41,8 @@ help you to construct a readable and dynamic sentence to your notification, is t
 
 ~~~
 php artisan notifynder::create:category "sayhello" "hello good {extra.periord_day}"
-
+~~~
+~~~php
 $period_day = (is_morning()) ? 'morning' : 'evening';
 
 $notifynder->category('sayhello')
@@ -63,7 +65,7 @@ Let's say that you are building an algorithm that you think will help to manage 
 
 **Method 1 (Builder)**
 
-~~~
+~~~php
 $this->notifynder->category('sayhello')
            ->from(1)
            ->to(2)
@@ -73,7 +75,7 @@ $this->notifynder->category('sayhello')
 
 **Method 2 (Array)**
 
-~~~
+~~~php
 $notifynder = $this->notifynder;
 
 $notifynder['category'] = 'sayhello';
@@ -86,7 +88,7 @@ $notifynder->send();
 
 **Method 3 (Properties)**
 
-~~~
+~~~php
 $notifynder = $this->notifynder;
 
 $notifynder->category = 'sayhello';
@@ -103,7 +105,7 @@ The preference might be the builder, but feel free to use the other as you wish.
 
 Because notifynder offer the availability to send multiple notifications at once, running 1 query, it make easy to build it as the following:
 
-~~~
+~~~php
 // It send a notification to all the users 
 $this->notifynder->loop($users, function(NotifynderBuilder $builder, $user) {
 
