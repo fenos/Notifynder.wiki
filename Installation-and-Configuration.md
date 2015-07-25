@@ -17,14 +17,21 @@ Add the following string to **config/app.php**
 
 **Providers array:**
 
-~~~
+~~~php
 'Fenos\Notifynder\NotifynderServiceProvider'
 ~~~
-
+in 5.1:
+~~~php
+Fenos\Notifynder\NotifynderServiceProvider::class
+~~~
 **Aliases array:**
 
-~~~
+~~~php
 'Notifynder'    => 'Fenos\Notifynder\Facades\Notifynder'
+~~~
+in 5.1:
+~~~php
+'Notifynder'    => Fenos\Notifynder\Facades\Notifynder::class
 ~~~
 
 ### Step 3 ###
@@ -59,7 +66,7 @@ your custom `Notification` Model, extend it with `Fenos\Notifynder\Models\Notifi
 #####- translations#####
 This option is the container of your notifications translations. If you wish to have a multi language notification system add your translation to this option with the following syntax:
 
-~~~
+~~~php
 [
    // language
    'it' => [
