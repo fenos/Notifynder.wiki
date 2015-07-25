@@ -6,20 +6,22 @@ Notifynder allow to extend it's way to deliver the notifications, for example wi
 
 For create a custom sender is easy, follow the following snippet:
 
-~~~
-
+~~~php
 use Fenos\Notifynder\Contracts\Sender;
 use Fenos\Notifynder\Contracts\NotifynderSender;
 
-class CustomSender implement Sender {
+class CustomSender implement Sender
+{
 
     protected $notifications;
 
-    public function __construct($notifications) {
+    public function __construct($notifications) 
+    {
         $this->notifications = $notifications;
     }
 
-    public function send(NotifynderSender $sender) {
+    public function send(NotifynderSender $sender)
+    {
         // Do your extra logic here
         return $sender->send($this->notifications);
     }
@@ -30,7 +32,7 @@ class CustomSender implement Sender {
 
 Now let's register it in the `App\Providers\AppServiceProvider` as the following:
 
-~~~
+~~~php
 Notifyder::extend('sendCustom', function($notifications,$app) {
     return new CustomSender($notifications);
 });
@@ -40,7 +42,7 @@ Notifyder::extend('sendCustom', function($notifications,$app) {
 
 Now you are ready to send with your custom method created:
 
-~~~
+~~~php
 $this->notifynder->category('sayhello')
            ->from(1)
            ->to(2)
