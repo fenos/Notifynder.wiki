@@ -25,9 +25,11 @@ Now your database is populated with a new category!
 
 First step is to append the relations to our **Model/s** that you want it to be notified. For do that implement the following trait: `Fenos\Notifynder\Notifable`.
 
-~~~
+~~~php
 use Fenos\Notifynder\Notifable;
-class User extends Model {
+
+class User extends Model
+{
 
    use Notifable;
 
@@ -36,7 +38,7 @@ class User extends Model {
 
 Now your Model entity is able to work with notifications as the following (more methods available on the trait take at look at it: **[Notifable](https://github.com/fenos/Notifynder/blob/master/src/Notifynder/Notifable.php)**
 
-~~~
+~~~php
 $user = User::find(1);
 
 $user->getNotifications($limit = null, $paginate = false, $order = 'desc');
