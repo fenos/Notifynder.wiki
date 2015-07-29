@@ -3,7 +3,7 @@
 Sending notifications with Notifynder is very straightforward.
 
 ~~~
-php artisan notifynder::create:category "hello" "world"
+php artisan notifynder:create:category "hello" "world"
 ~~~
 ~~~php
 $user_sender_id   = 1; // User sender
