@@ -41,8 +41,8 @@ Now your Model entity is able to work with notifications as the following (more 
 ~~~php
 $user = User::find(1);
 
-$user->getNotifications($limit = null, $paginate = false, $order = 'desc');
-$user->getNotificationsNotRead($limit = null, $paginate = false, $order = 'desc');
+$user->getNotifications($limit = null, $paginate = null, $order = 'desc');
+$user->getNotificationsNotRead($limit = null, $paginate = null, $order = 'desc');
 $user->getLastNotification();
 $user->countNotificationsNotRead($category = null);
 $user->readAllNotifications();
