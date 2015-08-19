@@ -103,7 +103,7 @@ The preference might be the builder, but feel free to use the other as you wish.
 
 #### Building Multiple Notifications####
 
-Because notifynder offer the availability to send multiple notifications at once, running 1 query, it make easy to build it as the following:
+Notifynder offer the availability to send multiple notifications at once, running 1 query, it make easy to build it as the following:
 
 ~~~php
 // It send a notification to all the users 
