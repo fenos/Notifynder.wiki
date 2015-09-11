@@ -33,7 +33,7 @@ class CustomSender implement Sender
 Now let's register it in the `App\Providers\AppServiceProvider` as the following:
 
 ~~~php
-Notifyder::extend('sendCustom', function($notifications,$app) {
+Notifynder::extend('sendCustom', function($notifications,$app) {
     return new CustomSender($notifications);
 });
 ~~~
