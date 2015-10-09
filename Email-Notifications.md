@@ -1,4 +1,4 @@
-## Emails notifications
+## Email notifications
 
 I found very easy to send **normal notification** and **email notifications** in one go.
 
@@ -36,7 +36,7 @@ class EmailNotificationSender implement Sender
     	foreach($notificationsSent as $notification) {
 
     		$view = 'emails.notification';
-        	$user = notification->receiver;
+        	$user = $notification->receiver;
         	$data['user'] = $user;
         	$data['notification'] = $notification;
 
@@ -52,7 +52,7 @@ class EmailNotificationSender implement Sender
 
 Let's register the **custom sender** we just created
 
-`app/Provider/NotificationServiceProvider.php`
+`app/Providers/NotificationServiceProvider.php`
 
 ~~~php
 public function boot() {
