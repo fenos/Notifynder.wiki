@@ -40,7 +40,7 @@ On top, there is another optional method that will
 help you to construct a readable and dynamic sentence to your notification, is the case of **extra**:
 
 ~~~
-php artisan notifynder::create:category "sayhello" "hello good {extra.periord_day}"
+php artisan notifynder::create:category "sayhello" "hello good {extra.period_day}"
 ~~~
 ~~~php
 $period_day = (is_morning()) ? 'morning' : 'evening';
