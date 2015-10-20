@@ -9,7 +9,7 @@ use Fenos\Notifynder\Contracts\Sender;
 use Fenos\Notifynder\Contracts\NotifynderSender;
 use Illuminate\Mail\Mailer;
 
-class EmailNotificationSender implement Sender
+class EmailNotificationSender implements Sender
 {
 
     protected $notifications;
