@@ -10,7 +10,7 @@ For create a custom sender is easy, follow the following snippet:
 use Fenos\Notifynder\Contracts\Sender;
 use Fenos\Notifynder\Contracts\NotifynderSender;
 
-class CustomSender implement Sender
+class CustomSender implements Sender
 {
 
     protected $notifications;
