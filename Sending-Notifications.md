@@ -107,7 +107,8 @@ Notifynder offer the availability to send multiple notifications at once, runnin
 
 ~~~php
 // It send a notification to all the users 
-$this->notifynder->loop($users, function(NotifynderBuilder $builder, $user) {
+try {
+    $this->notifynder->loop($users, function(NotifynderBuilder $builder, $user) {
 
        $builder->category('sayhello')
            ->from(1)
@@ -115,7 +116,10 @@ $this->notifynder->loop($users, function(NotifynderBuilder $builder, $user) {
            ->url('http://localhost')
            ->extra(compact('period_day')); 
 
-})->send();
+    })->send();
+} catch (EntityNotIterableException $e) {
+} catch (IterableIsEmptyException $e) {
+}
 ~~~
 
 **[Next: Extend Senders](https://github.com/fenos/Notifynder/wiki/Extend-Senders)**
