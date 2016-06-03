@@ -58,7 +58,6 @@ class EmailNotificationSender implements Sender
     }
 }
 ```
-~~~
 
 Let's register the **custom sender** we just created
 
