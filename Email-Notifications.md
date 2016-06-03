@@ -73,16 +73,13 @@ public function boot() {
 
 Now we are ready to notify our users with a internal notification and an email that will be delivered into their inbox.
 
-Everywhere you wish to notify the users
+Usage example sending a notification to the currently authenticated user:
+
 ~~~php
-$users = User::all();
-$this->notifynder->loop($users, function(NotifynderBuilder $builder, $user) {
-
-       $builder->category('sayhello')
-           ->from(1)
-           ->to($user->id)
-           ->url('http://localhost')
-           ->extra(compact('period_day')); 
-
-})->sendWithEmail();
+$builder->category('sayhello')
+    ->from($someUser)
+    ->to(Auth::user())
+    ->url('http://localhost')
+    ->extra(compact('period_day'))
+    ->sendWithEmail();
 ~~~
