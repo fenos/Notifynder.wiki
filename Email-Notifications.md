@@ -4,50 +4,60 @@ I found very easy to send **normal notification** and **email notifications** in
 
 Create a `sendWithEmail()` custom method, like following:
 
-~~~php
+```php
 use Fenos\Notifynder\Contracts\Sender;
 use Fenos\Notifynder\Contracts\NotifynderSender;
-use Illuminate\Mail\Mailer;
+use Fenos\Notifynder\Models\Notification;
+use Mail;
 
 class EmailNotificationSender implements Sender
 {
+    /**
+     * @var array
+     */
+    protected $notification;
 
-    protected $notifications;
-
-    protected $mailer;
-
-    public function __construct($notifications,Mailer $mailer) 
+    /**
+     * Create a new email notification sender instance.
+     *
+     * @param  array  $notification
+     */
+    public function __construct($notification)
     {
-        $this->notifications = $notifications;
-        $this->mailer = $mailer;
+        $this->notification = $notification;
     }
 
+    /**
+     * Send the notification.
+     *
+     * @param  NotifynderSender  $sender
+     * @return void
+     */
     public function send(NotifynderSender $sender)
     {
-        $notificationSent = [];
-        foreach($this->notifications as $notification) {
-        	$notificationSent[] = $sender->sendOne($notification);
-        }
-
-        $this->sendEmails($notificationSent);
+        $notification = $sender->sendOne($this->notification);
+        $this->sendEmail($notification);
     }
 
-    public function sendEmails($notificationsSent) {
-    	foreach($notificationsSent as $notification) {
+    /**
+     * Send an email notification.
+     *
+     * @param  Notification  $notification
+     * @return void
+     */
+    public function sendEmail(Notification $notification) {
+        $user = $notification->to;
 
-    		$view = 'emails.notification';
-        	$user = $notification->receiver;
-        	$data['user'] = $user;
-        	$data['notification'] = $notification;
-
-        	$this->mailer->send($view, $data, function($message) use ($user) {
-                
-                return $message->to($user->email)
-                    ->subject('Email Notification');
-            });
-        }
+        Mail::send(
+            'emails.notification',
+            compact('user', 'notification'),
+            function ($message) use ($user) {
+                return $message->to($user->email)->subject('Notification');
+            }
+        );
     }
 }
+```
 ~~~
 
 Let's register the **custom sender** we just created
@@ -56,9 +66,8 @@ Let's register the **custom sender** we just created
 
 ~~~php
 public function boot() {
-
-    Notifynder::extend('sendWithEmail', function($notifications,$app) {
-         return new EmailNotificationSender($notifications,$app['mailer']);
+    Notifynder::extend('sendWithEmail', function($notification) {
+         return new EmailNotificationSender($notification);
     });
 }
 ~~~
