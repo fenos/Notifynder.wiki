@@ -76,7 +76,7 @@ Now we are ready to notify our users with a internal notification and an email t
 Usage example sending a notification to the currently authenticated user:
 
 ~~~php
-$builder->category('sayhello')
+Notifynder::category('sayhello')
     ->from($someUser)
     ->to(Auth::user())
     ->url('http://localhost')
